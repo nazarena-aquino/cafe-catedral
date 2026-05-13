@@ -1,0 +1,164 @@
+.card {
+  background: white;
+  border: 1px solid rgba(217, 185, 110, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.4s ease, border-color 0.3s ease;
+  border-radius: 2px;
+}
+
+.card:hover {
+  box-shadow: 0 8px 32px rgba(44, 67, 78, 0.12);
+  border-color: rgba(217, 185, 110, 0.6);
+}
+
+/* ── Image ── */
+.imageWrap {
+  position: relative;
+  aspect-ratio: 4/3;
+  background: #f0eee8;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: linear-gradient(135deg, #f6f3ed, #f0eee8);
+}
+
+.featuredBadge {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background: #ffdea7;
+  color: #271900;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'Work Sans', sans-serif;
+}
+
+/* ── Body ── */
+.body {
+  padding: 1.1rem 1.25rem 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Name + Price on the same row */
+.nameRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.name {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #2c434e;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.price {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #d5a341;
+  white-space: nowrap;
+}
+
+.desc {
+  font-size: 0.83rem;
+  color: #42474b;
+  line-height: 1.45;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.time {
+  font-size: 0.75rem;
+  color: #4a626d;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.allergens {
+  font-size: 0.72rem;
+  color: #9a7000;
+  background: #FEF3C7;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  font-family: 'Work Sans', sans-serif;
+  align-self: flex-start;
+}
+
+/* Full-width outline button */
+.addBtn {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  background: transparent;
+  border: 1px solid #2c434e;
+  color: #2c434e;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+  border-radius: 2px;
+}
+
+.addBtn:hover:not(:disabled) {
+  background: #2c434e;
+  color: #f5f0e6;
+}
+
+.addBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: #c2c7cb;
+  color: #42474b;
+}
+
+.addBtn.added {
+  background: #2c434e;
+  color: #ffdea7;
+  border-color: #2c434e;
+}
+
+/* Esto asegura que el texto de la alerta no sea demasiado grande */
+:global(.react-hot-toast) {
+  font-size: 0.9rem !important;
+  box-shadow: 0 4px 12px rgba(44, 67, 78, 0.15) !important;
+}

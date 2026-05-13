@@ -1,0 +1,143 @@
+.nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #c2c7cb;
+  box-shadow: 0 1px 8px rgba(44, 67, 78, 0.06);
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logoText {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c434e;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.logoText:hover {
+  opacity: 0.72;
+}
+
+.links {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.link {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 1rem;
+  color: #42474b;
+  text-decoration: none;
+  padding: 0.4rem 0.85rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.link:hover {
+  color: #2c434e;
+}
+
+.active {
+  color: #2c434e;
+  font-weight: 600;
+  border-bottom-color: #d5a341;
+}
+
+.cartBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: #2c434e;
+  text-decoration: none;
+  padding: 0.4rem;
+  border-radius: 4px;
+  transition: opacity 0.25s ease;
+  cursor: pointer;
+}
+
+.cartBtn:hover {
+  opacity: 0.65;
+}
+
+.cartIcon {
+  font-size: 1.5rem !important;
+  color: #2c434e;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  background: #d5a341;
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border-radius: 50px;
+  border: 2px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-family: 'Work Sans', sans-serif;
+}
+
+@media (max-width: 768px) {
+  .links {
+    display: none;
+  }
+}
+
+.orderBanner {
+  width: 100%;
+  background: #2c434e;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.6rem 1.5rem;
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 0.875rem;
+  position: sticky;
+  top: 72px;
+  z-index: 99;
+}
+
+.orderBannerBtn {
+  background: #d5a341;
+  color: white;
+  border: none;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Noto Serif', Georgia, serif;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.orderBannerBtn:hover {
+  opacity: 0.85;
+}

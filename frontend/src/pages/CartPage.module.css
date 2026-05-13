@@ -1,0 +1,404 @@
+.main {
+  min-height: 100vh;
+  padding: 2rem 0 4rem;
+  background: #fcf9f3;
+}
+
+.emptyCart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 1rem;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.emptyCart h2 {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 2rem;
+  color: #2c434e;
+}
+
+.emptyCart p {
+  color: #42474b;
+  margin-bottom: 0.5rem;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.itemsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.itemsHeader h1 {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 2rem;
+  color: #2c434e;
+}
+
+.item {
+  background: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid #e5e2dc;
+  box-shadow: 0 1px 3px rgba(44, 67, 78, 0.06);
+  animation: fadeIn 0.2s ease;
+  position: relative;
+  padding: 2rem 1.25rem 1.25rem;
+}
+
+.itemMain {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.itemEmoji {
+  font-size: 2rem;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f6f3ed;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.itemInfo {
+  flex: 1;
+  max-width: 72%;
+}
+
+.itemInfo h3 {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 1.05rem;
+  color: #2c434e;
+  margin-bottom: 0.2rem;
+}
+
+.unitPrice {
+  font-size: 0.85rem;
+  color: #42474b;
+  margin-bottom: 0.5rem;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.notesInput {
+  width: 88%;
+  padding: 0.45rem 0.75rem;
+  border: 1.5px solid #c2c7cb;
+  border-radius: 4px;
+  font-size: 0.83rem;
+  color: #1c1c18;
+  background: #f6f3ed;
+  outline: none;
+  font-family: 'Work Sans', sans-serif;
+  transition: border-color 0.2s ease;
+}
+
+.notesInput:focus {
+  border-color: #2c434e;
+}
+
+.notesInput::placeholder {
+  color: #bbb;
+}
+
+.itemRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.itemSubtotal {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2c434e;
+  margin-right: 12px;
+}
+
+.qtyControl {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #c2c7cb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.qtyBtn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  color: #2c434e;
+}
+
+.qtyBtn:hover {
+  background: #f6f3ed;
+}
+
+.qty {
+  min-width: 36px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #2c434e;
+  background: #f6f3ed;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.removeBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f6f3ed;        /* mismo lenguaje visual */
+  border: none;               /* ❌ sacá el borde */
+  color: #2c434e;
+
+  font-size: 0.95rem;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.removeBtn:hover {
+  background: #fdf6e3;   /* dorado muy suave */
+  color: #d5a341;
+}
+
+.keepBrowsing {
+  color: #b8862b;
+  font-size: 0.9rem;
+  text-decoration: none;
+  margin-top: 0.5rem;
+  display: inline-block;
+  transition: color 0.2s ease;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.keepBrowsing:hover {
+  color: #8f6a20;
+}
+
+/* ── Summary ── */
+.summary {
+  position: sticky;
+  top: calc(72px + 1rem);
+}
+
+.summaryCard {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  border: 1px solid #e5e2dc;
+  box-shadow: 0 4px 16px rgba(44, 67, 78, 0.10);
+}
+
+.summaryCard h2 {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 1.5rem;
+  color: #2c434e;
+  margin-bottom: 1.5rem;
+}
+
+.summaryLines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.summaryLine {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: #42474b;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.divider {
+  height: 1px;
+  background: #e5e2dc;
+  margin: 1rem 0;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.total span:first-child {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #2c434e;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.totalAmount {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2c434e;
+}
+
+.shippingNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: #f6f3ed;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 0.8rem;
+  color: #42474b;
+  line-height: 1.5;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.checkoutBtn {
+  width: 100%;
+  font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    position: static;
+    order: -1;
+  }
+}
+
+/* ── Overlay ── */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(44, 67, 78, 0.35);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999;
+
+  animation: fadeInOverlay 0.2s ease;
+}
+
+/* ── Modal ── */
+.modal {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+
+  border: 1px solid #e5e2dc;
+  box-shadow: 0 12px 32px rgba(44, 67, 78, 0.15);
+
+  animation: scaleIn 0.2s ease;
+}
+
+/* ── Texto ── */
+.modal h3 {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 1.3rem;
+  color: #2c434e;
+  margin-bottom: 0.5rem;
+}
+
+.modal p {
+  font-family: 'Work Sans', sans-serif;
+  color: #42474b;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Botones ── */
+.modalActions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+/* ── Animaciones ── */
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal button {
+  transition: all 0.2s ease;
+}
+
+.modal button:hover {
+  transform: translateY(-1px);
+}

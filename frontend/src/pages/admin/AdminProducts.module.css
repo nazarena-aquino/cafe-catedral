@@ -1,0 +1,417 @@
+.page { max-width: 1100px; }
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pageHeader h1 {
+  font-family: var(--font-display);
+  font-size: 1.4rem; /* antes 1.8rem */
+  color: var(--color-espresso);
+  margin-bottom: 0.2rem;
+}
+
+.pageHeader p { color: var(--color-muted); font-size: 0.875rem; }
+
+.filters {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tableWrap {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(200,149,108,0.15);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem; /* antes 0.875rem */
+}
+
+.table th {
+  padding: 0.6rem 0.75rem; /* antes 0.9rem 1rem */
+  text-align: left;
+  font-size: 0.7rem; /* antes 0.78rem */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+  background: var(--color-foam);
+  border-bottom: 1px solid rgba(200,149,108,0.15);
+}
+
+.table td {
+  padding: 0.5rem 0.75rem; /* antes 0.9rem 1rem */
+  border-bottom: 1px solid rgba(200,149,108,0.1);
+  color: var(--color-charcoal);
+  vertical-align: middle;
+}
+
+.productCell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* antes 0.75rem */
+}
+
+.productThumb {
+  width: 36px; /* antes 48px */
+  height: 36px; /* antes 48px */
+  border-radius: var(--radius-md);
+  background: var(--color-foam);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem; /* antes 1.4rem */
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.productThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.productName {
+  font-weight: 600;
+  font-size: 0.82rem; /* agregado */
+  color: var(--color-espresso);
+  margin-bottom: 0.1rem;
+}
+
+.productDesc {
+  font-size: 0.7rem; /* antes 0.75rem */
+  color: var(--color-muted);
+  /* limitar a 1 línea para ahorrar espacio */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.catTag {
+  background: var(--color-cream);
+  color: var(--color-coffee);
+  padding: 0.15rem 0.5rem; /* antes 0.2rem 0.6rem */
+  border-radius: var(--radius-full);
+  font-size: 0.7rem; /* antes 0.75rem */
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem; /* agregado */
+  color: var(--color-espresso);
+}
+
+.available {
+  background: #D1FAE5;
+  color: #065F46;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.7rem; /* antes 0.75rem */
+  font-weight: 600;
+  padding: 0.2rem 0.5rem; /* agregado para achicar el badge */
+  border-radius: var(--radius-full);
+  transition: all var(--transition);
+}
+
+.available:hover { opacity: 0.8; }
+
+.unavailable {
+  background: #FEE2E2;
+  color: #991B1B;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.7rem; /* antes 0.75rem */
+  font-weight: 600;
+  padding: 0.2rem 0.5rem; /* agregado */
+  border-radius: var(--radius-full);
+  transition: all var(--transition);
+}
+
+.unavailable:hover { opacity: 0.8; }
+
+.actions {
+  display: flex;
+  gap: 0.35rem; /* antes 0.5rem */
+}
+
+/* Achicar los botones de acciones */
+.actions .btn {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.72rem;
+}
+
+/* Modal */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-xl);
+  animation: scaleIn 0.2s ease;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(200,149,108,0.15);
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+}
+
+.modalHeader h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--color-espresso);
+}
+
+.modalClose {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.modalClose:hover { background: #FEE2E2; color: var(--color-error); }
+
+.modalForm {
+  padding: 1.5rem;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.checkboxGroup {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--color-charcoal);
+}
+
+.checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-espresso);
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  border-top: 1px solid rgba(200,149,108,0.15);
+  padding-top: 1.25rem;
+}
+
+/* ===== IMAGE UPLOAD ===== */
+.imagePreview {
+  position: relative;
+  margin-bottom: 0.75rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  max-height: 180px;
+}
+
+.imagePreview img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.removeImage {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  border: none;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.removeImage:hover {
+  background: var(--color-error);
+}
+
+.imageUploadArea {
+  border: 2px dashed rgba(200,149,108,0.4);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: var(--color-foam);
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.imageUploadArea:hover {
+  border-color: var(--color-latte);
+  background: var(--color-cream);
+}
+
+.imageUploadArea span {
+  font-size: 1.75rem;
+}
+
+.imageUploadArea p {
+  font-size: 0.875rem;
+  color: var(--color-charcoal);
+  font-weight: 500;
+}
+
+.imageUploadArea small {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.orDivider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.orDivider::before,
+.orDivider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(200,149,108,0.25);
+}
+
+/* Override global para botones dentro de la tabla */
+.tableWrap button,
+.tableWrap a {
+  font-size: 0.62rem !important;
+  padding: 0.3rem 0.6rem !important;
+}
+
+/* Forzar tamaño de badges de estado */
+.available,
+.unavailable {
+  font-size: 0.60rem !important;
+  padding: 0.1rem 0.4rem !important;
+  border-radius: var(--radius-full) !important;
+}
+
+/* Forzar tamaño de botones de acciones */
+.actions button {
+  font-size: 0.60rem !important;
+  padding: 0.20rem 0.5rem !important;
+}
+
+/* Achicar el nombre del producto cuando ocupa dos líneas */
+.productName {
+  font-weight: 600;
+  font-size: 0.78rem !important;
+  color: var(--color-espresso);
+  margin-bottom: 0.1rem;
+  line-height: 1.2;
+}
+
+/* Reducir padding general de celdas un poco más */
+.table td {
+  padding: 0.35rem 0.6rem !important;
+  border-bottom: 1px solid rgba(200,149,108,0.1);
+  color: var(--color-charcoal);
+  vertical-align: middle;
+}
+
+.table th {
+  padding: 0.5rem 0.6rem !important;
+}
+
+/* Botón nuevo producto más chico */
+.pageHeader .btn,
+.pageHeader button {
+  font-size: 0.78rem !important;
+  padding: 0.5rem 1rem !important;
+}
+
+/* Botón editar y eliminar más chicos */
+.actions button {
+  font-size: 0.65rem !important;
+  padding: 0.2rem 0.4rem !important;
+  gap: 0.2rem !important;
+}
+
+/* Badge disponible más chico */
+.available,
+.unavailable {
+  font-size: 0.6rem !important;
+  padding: 0.15rem 0.4rem !important;
+}
+
+/* Nombres que ocupan dos líneas — forzar una sola */
+.productName {
+  font-size: 0.78rem !important;
+  font-weight: 600;
+  color: var(--color-espresso);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}

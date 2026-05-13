@@ -1,0 +1,173 @@
+.main {
+  min-height: 100vh;
+  padding-bottom: 4rem;
+  background: #fcf9f3;
+}
+
+.tableBanner {
+  background: #d5a341;
+  color: white;
+  text-align: center;
+  padding: 0.75rem;
+  font-size: 0.95rem;
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 500;
+}
+
+.header {
+  background: linear-gradient(rgba(44, 67, 78, 0.7), rgba(44, 67, 78, 0.7)), 
+              url('https://clnfokibaydtkepvcoys.supabase.co/storage/v1/object/public/product-images/menu-fondo.png');
+  
+  background-size: cover;
+  
+  /* 👇 ACÁ ESTÁ LA MAGIA 👇 */
+  /* El primer valor (center) centra horizontalmente. 
+     El segundo (85%) mueve la imagen hacia arriba mostrando la parte inferior. */
+  background-position: center 82%; 
+  
+  background-repeat: no-repeat;
+  color: white;
+  padding: 7rem 0 5rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.header h1 {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 3rem;             /* Un poco más grande para resaltar */
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3); /* Sombra suave para despegar del fondo */
+}
+
+.header p {
+  color: rgba(255, 255, 255, 0.9); /* Blanco más intenso para que se note sobre la imagen */
+  font-family: 'Work Sans', sans-serif;
+  font-size: 1.1rem;
+}
+
+.searchWrap {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: #42474b;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.8rem;
+  border: 1.5px solid #c2c7cb;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  background: white;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-family: 'Work Sans', sans-serif;
+  color: #1c1c18;
+}
+
+.searchInput:focus {
+  border-color: #2c434e;
+  box-shadow: 0 0 0 3px rgba(44, 67, 78, 0.10);
+}
+
+.categoryFilter {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.catBtn {
+  padding: 0.5rem 1.2rem;
+  border-radius: 9999px;
+  border: 1.5px solid #c2c7cb;
+  background: white;
+  color: #42474b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.catBtn:hover {
+  border-color: #2c434e;
+  color: #2c434e;
+}
+
+.catBtn.active {
+  background: #2c434e;
+  border-color: #2c434e;
+  color: white;
+}
+
+.categorySection {
+  margin-bottom: 3rem;
+}
+
+.categoryTitle {
+  font-family: 'Noto Serif', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #2c434e;
+  margin-bottom: 0.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #ebe8e2;
+}
+
+.categoryDesc {
+  color: #42474b;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  margin-top: 0.25rem;
+  font-family: 'Work Sans', sans-serif;
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Estilo personalizado para la alerta de éxito */
+:global(.toast-success-custom) {
+  background: #2c434e !important; /* El azul oscuro de tu header */
+  color: white !important;
+  border-radius: 9999px !important;
+  font-family: 'Work Sans', sans-serif !important;
+  font-size: 0.9rem !important;
+  padding: 10px 20px !important;
+  box-shadow: 0 4px 12px rgba(44, 67, 78, 0.2) !important;
+}
+
+/* El icono de check en dorado */
+:global(.toast-icon-custom) {
+  color: #d5a341 !important; /* El dorado de tu banner */
+}
+
+/* Ajustes específicos para celulares y tablets chicas */
+@media (max-width: 768px) {
+  .header {
+    /* El primer valor (20%) mueve la imagen de izquierda a derecha.
+       El segundo valor (85%) mantiene la altura que ya habíamos seteado. */
+    background-position: 22% 85%; 
+    padding: 6rem 0 4rem; /* Opcional: Achiqué un poco el alto para que no ocupe toda la pantalla en el celu */
+  }
+}
